@@ -8,7 +8,7 @@ sqlanvil init      <projectDir> --warehouse postgres   # or supabase/mysql — s
 sqlanvil init      <projectDir> --warehouse supabase --bare   # ≥1.23: skip the sample project. --interactive is a guided human Q&A; agents use the flags
 sqlanvil compile   <projectDir>                        # no warehouse needed; --json prints the graph
 sqlanvil run       <projectDir> --credentials <projectDir>/.df-credentials.json
-sqlanvil run       <projectDir> --credentials ... --full-refresh
+sqlanvil run       <projectDir> --credentials ... --full-refresh   # skips `protected: true` tables; add --override-protected (1.41.0+) to rebuild them too (deletes their data)
 sqlanvil run       <projectDir> --credentials ... --actions <name> --include-deps
 sqlanvil validate  <projectDir> --credentials ...      # EXPLAIN-validate the whole DAG without executing (PG/Supabase/MySQL; BigQuery via dry-run)
 sqlanvil test      <projectDir> --credentials ...
