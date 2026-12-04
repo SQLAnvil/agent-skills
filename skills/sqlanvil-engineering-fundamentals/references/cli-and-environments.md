@@ -1,7 +1,7 @@
 # CLI, validation, artifacts and environments
 
 Every command and flag: https://sqlanvil.com/docs/reference/cli/ (or `sqlanvil help <command>`).
-Install with `npm i -g @sqlanvil/cli` (needs Node 20.19+ or 22.12+).
+Install with `npm i -g @sqlanvil/cli` (needs Node.js 22.12+; from 1.42 the CLI refuses to start on an older Node).
 
 ```bash
 sqlanvil init      <projectDir> --warehouse postgres   # or supabase/mysql — scaffolds workflow_settings.yaml, a .df-credentials.json template, AGENTS.md (BigQuery is the default and needs a GCP project; the location is optional since 1.38.0; with none, 1.40.0+ creates a new dataset where the data its first writing action reads lives)
