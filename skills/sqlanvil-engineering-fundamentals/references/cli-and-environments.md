@@ -31,7 +31,9 @@ exits non-zero. Python script actions (≥1.20) get an env check instead of EXPL
 tasks and timing) on stdout, and exits 1 if anything failed; progress and warnings go to stderr.
 To see what *would* run without running it, use `run --build-only` (exits 0; `--build-only --json`
 prints the execution graph). On Postgres/Supabase/MySQL, `run --dry-run --json` still prints the
-`validate` results. Before 1.38.0, `run --json` without `--dry-run` printed a note, ran nothing and
+`validate` results. On BigQuery (≥1.43.0) each task's `metadata.bigquery` holds the dry-run job's
+`totalBytesProcessed`, `referencedTables` and `schemaFields`: read it to estimate a run's bytes
+before running. Before 1.38.0, `run --json` without `--dry-run` printed a note, ran nothing and
 exited 0, so never use it as a CI gate on an older pin.
 
 ## `run --graph <file>` (≥1.17)

@@ -25,6 +25,8 @@ an older `sqlanvilCoreVersion` and you cannot bump it. The dangerous entries are
 | BigQuery `onSchemaChange` EXTEND/SYNCHRONIZE write the new column list on the run that changes it | 1.39.0 | that run **silently left added columns NULL**, and a SYNCHRONIZE that dropped a column failed |
 | `sqlanvilCoreVersion` must be an exact version | 1.39.0 | ranges, tags and URLs reached `npm i` |
 | `compile --mermaid` | 1.39.0 | `--dot` only |
+| a second `.assertions()` on one action (or one after its config's `assertions:` block) is a clear compile error on that action | 1.43.0 | compile failed with `Duplicate action name detected` on the clashing assertion names |
+| BigQuery `run --dry-run --json` reports each task's `metadata.bigquery` (`totalBytesProcessed`, `referencedTables`, `schemaFields`) | 1.43.0 | it printed `{}` |
 | target names containing a quote character (backtick, `"`) are escaped in the generated SQL | 1.42.0 | such a name could end its quoted identifier early and break, or change, the generated statement |
 | JS API `.assertions()` accepts the legacy `uniqueKeys` / `uniqueKey` / `nonNull` shapes | 1.42.0 | only the current shapes worked in the JS API (SQLX config blocks converted them) |
 | the CLI refuses to start on Node.js below 22.12 | 1.42.0 | Node 20.19+ was accepted |
