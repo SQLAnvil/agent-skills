@@ -6,6 +6,13 @@ an older `sqlanvilCoreVersion` and you cannot bump it. The dangerous entries are
 
 | feature | since | before that |
 |---|---|---|
+| the CLI needs Node.js 24.15+ | 2.0.0 | Node.js 22.12+ (1.42–1.43) |
+| project YAML read as YAML 1.2 core: unquoted dates and `0b`/signed hex/octal numbers stay strings; `!!timestamp`, `!!binary`, `!!set`, `!!omap` fail to parse | 2.0.0 | an unquoted date became a Date (`2026-12-22T00:00:00.000Z`) and those tags were accepted |
+| a SQLX `${…}` that evaluates to `undefined` is a compile error (`SQL placeholder ${…} evaluated to undefined.`) | 2.0.0 | the text `undefined` was **silently** written into the SQL |
+| `compile --json` leaves out fields at their default (`disabled: false`, `protected: false`, …) | 2.0.0 | every field was printed; read a missing field as its default |
+| `run` drops a table/view/materialized view whose object type changed, as its own `delete_table` step; a foreign table is never dropped (the action fails) | 2.0.0 | on Postgres, switching a materialized view to a table or view, or back, failed |
+| `--filter` (AIP-160 tag conditions) on `compile`, `run`, `validate` | 2.0.0 | `--tags` and `--actions` only |
+| `--`, `/*` or `#` inside backticks is part of the identifier, not a comment | 2.0.0 | it started a comment; on MySQL a backtick-quoted name holding one broke the SQL |
 | Postgres index `method:` as a name (`"gin"`, `"gist"`, …) | 1.33 | a name **silently built a btree**; write the number: `BTREE=0, HASH=1, GIN=2, GIST=3, BRIN=4` |
 | Postgres `partition.kind` as a name (`"range"`, `"list"`, `"hash"`) | 1.33 | numbers `0/1/2` |
 | MySQL `partition.kind` as a name (`"range"`, `"list"`, `"hash"`, `"key"`) | 1.33 | names **silently became RANGE**; use `0`–`3` |

@@ -33,11 +33,11 @@ Everything else — commands and flags, environments, migration, cross-warehouse
 warehouse: postgres            # flat string: "postgres", "supabase" or "mysql" — NOT nested
 defaultDataset: public         # the Postgres SCHEMA (on MySQL: the database)
 defaultAssertionDataset: sqlanvil_assertions
-sqlanvilCoreVersion: 1.43.0    # sqlanvil's OWN SemVer line (NOT dataformCoreVersion); pin the current release
+sqlanvilCoreVersion: 2.0.0     # sqlanvil's OWN SemVer line (NOT dataformCoreVersion); pin the current release
 vars:
   someVar: value
 ```
-**Drop** `defaultProject` and `defaultLocation` — they are BigQuery-only. `dataform.json` is the legacy upstream name; sqlanvil reads `workflow_settings.yaml`. **Keep** `defaultDataset`: from 1.39 an action that writes somewhere (table, view, incremental, assertion, import, operation with `hasOutput: true`) and gets no schema from it or its own config is a compile error. `sqlanvilCoreVersion` must be an exact version (`1.43.0`); a range, tag or URL is rejected.
+**Drop** `defaultProject` and `defaultLocation` — they are BigQuery-only. `dataform.json` is the legacy upstream name; sqlanvil reads `workflow_settings.yaml`. **Keep** `defaultDataset`: from 1.39 an action that writes somewhere (table, view, incremental, assertion, import, operation with `hasOutput: true`) and gets no schema from it or its own config is a compile error. `sqlanvilCoreVersion` must be an exact version (`2.0.0`); a range, tag or URL is rejected. From 2.0 these files are read as YAML 1.2: an unquoted date (`2026-12-22`) stays a string, and `!!timestamp`/`!!binary`/`!!set`/`!!omap` tags fail to parse.
 
 ### 2. Connection: `.df-credentials.json` is a flat `PostgresConnection`
 The filename is literally `.df-credentials.json` (the fork kept upstream's name; override with `--credentials`). The JSON is **flat** — **not** nested under a `"postgres"` key, **not** the BigQuery shape, and the field names are exactly `host port database user password sslMode defaultSchema` (**not** `username`/`databaseName`/`ssl`):

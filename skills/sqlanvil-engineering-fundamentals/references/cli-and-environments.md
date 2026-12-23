@@ -1,7 +1,7 @@
 # CLI, validation, artifacts and environments
 
 Every command and flag: https://sqlanvil.com/docs/reference/cli/ (or `sqlanvil help <command>`).
-Install with `npm i -g @sqlanvil/cli` (needs Node.js 22.12+; from 1.42 the CLI refuses to start on an older Node).
+Install with `npm i -g @sqlanvil/cli` (needs Node.js 24.15+; from 2.0 the CLI refuses to start on an older Node; 1.42 and 1.43 needed 22.12+).
 
 ```bash
 sqlanvil init      <projectDir> --warehouse postgres   # or supabase/mysql — scaffolds workflow_settings.yaml, a .df-credentials.json template, AGENTS.md (BigQuery is the default and needs a GCP project; the location is optional since 1.38.0; with none, 1.40.0+ creates a new dataset where the data its first writing action reads lives)
@@ -10,6 +10,7 @@ sqlanvil compile   <projectDir>                        # no warehouse needed; --
 sqlanvil run       <projectDir> --credentials <projectDir>/.df-credentials.json
 sqlanvil run       <projectDir> --credentials ... --full-refresh   # skips `protected: true` tables; add --override-protected (1.41.0+) to rebuild them too (deletes their data)
 sqlanvil run       <projectDir> --credentials ... --actions <name> --include-deps
+sqlanvil run       <projectDir> --credentials ... --filter 'tags:daily AND NOT tags:slow'   # ≥2.0, also compile/validate: tags:x with AND/OR/NOT and parentheses (OR binds tighter than AND); not with --actions/--tags
 sqlanvil validate  <projectDir> --credentials ...      # EXPLAIN-validate the whole DAG without executing (PG/Supabase/MySQL; BigQuery via dry-run)
 sqlanvil test      <projectDir> --credentials ...
 sqlanvil introspect <connection> <schema.table> --output definitions/sources/<name>.sqlx
